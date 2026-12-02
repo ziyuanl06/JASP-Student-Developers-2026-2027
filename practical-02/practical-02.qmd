@@ -1,0 +1,295 @@
+---
+title: "Practical 2: Setup Clinic & QML Practice"
+format:
+  html:
+    title-block-style: none
+    toc: false
+    code-copy: true
+    embed-resources: true
+    theme: cosmo
+    css: style.css
+    include-in-header: head.html
+    include-before-body: ribbon.html
+    include-after-body: extras.html
+    grid:
+      body-width: 900px
+---
+
+```{=html}
+<!--
+  ✏️ HOW TO EDIT (for Leo)
+  ⚠️ Edit this file in "Source" mode, NOT "Visual" mode. Same building blocks as session-02.qmd.
+  Quest checklists save their ticks under the prefix jsdg-p2-. Click "Render" to rebuild practical-02.html.
+-->
+```
+
+```{=html}
+<button type="button" class="cs-toggle" id="cs-toggle" aria-expanded="false" aria-controls="cs-panel">📘 Cheat sheet</button><aside class="cs-panel" id="cs-panel" aria-label="Cheat sheet" hidden><div class="cs-head"><strong>📘 Cheat sheet</strong><button type="button" class="cs-close" id="cs-close" aria-label="Close">✕</button></div><table data-quarto-disable-processing="true"><tr><th>🩺 Healthy setup</th><td><code>R.version.string</code> → R 4.5.2 · <code>getwd()</code> → the folder with <code>jaspDataWrangling.Rproj</code></td></tr><tr><th>🔁 Edit loop</th><td>Save (<code>.qml</code> <em>or</em> <code>.R</code>) → <code>renv::install(".")</code> → JASP: <b>Install Developer Module</b> → reopen the analysis</td></tr><tr><th>📂 Files</th><td><code>inst/Description.qml</code> = the menu<br><code>inst/qml/missingValues.qml</code> = the window<br><code>R/missingValues.R</code> = the computation</td></tr><tr><th>📋 The menu</th><td><code>title</code> = what the menu shows · <code>qml</code> = which window opens · <code>func</code> = which R function runs</td></tr><tr><th>🎛️ A control</th><td><code>CheckBox { name: "x"; label: qsTr("…") }</code><br><small><b>name</b> for R · <b>label</b> for people</small></td></tr><tr><th>🧰 Toolbox</th><td><code>CheckBox</code> yes/no · <code>TextField</code> text · <code>IntegerField</code> whole number · <code>DoubleField</code> decimals · <code>Slider</code> · <code>DropDown</code> · <code>RadioButtonGroup</code> one of a few · <code>AssignedVariablesList</code> variables</td></tr><tr><th>🪆 Layout</th><td>Inside a CheckBox → grey when it’s unticked · <code>Section</code> → a drawer, closed at the start</td></tr><tr><th>🌉 The bridge</th><td>Each QML <code>name</code> becomes one item in <code>options</code><br><small>Spelled <b>exactly</b> the same, capitals included</small></td></tr><tr><th>🧰 The function</th><td><code>missingValues &lt;- function(jaspResults, dataset, options)</code><br><small><b>options</b> = what the user clicked · <b>jaspResults</b> = the shelf · <b>dataset</b> = Session 3</small></td></tr><tr><th>📝 A text box</th><td><code>createJaspHtml(title = "…", text = "…")</code></td></tr><tr><th>📦 On the shelf</th><td><code>jaspResults[["myNote"]] &lt;- createJaspHtml(…)</code><br><small>New label → new box · same label → box swapped</small></td></tr><tr><th>⚠️ QML rules</th><td>Types start with a <b>Capital</b> · text in <b>"quotes"</b> · every <b>{</b> needs its <b>}</b> · two settings on one line need a <b>;</b></td></tr><tr><th>⚠️ R rules</th><td>Labels in <b>"quotes"</b> · a <b>comma</b> between arguments · straight quotes <code>" "</code>, not curly <code>“ ”</code> · <code>return()</code> on the last line</td></tr><tr><th>🆘 Stuck?</th><td>Compare with <code>controlPlayground.qml</code>, or ask your neighbour, or Leo</td></tr></table></aside>
+```
+
+Welcome to Practical 2! Two things today, in this order: first make sure your setup is **healthy**, then **practise** at your own pace. Drop in and out whenever you like.
+
+## Setup clinic 🩺 {#setup}
+
+Almost every new developer trips over their setup at first: a mismatched R version, a second copy of the module folder, a library JASP can’t find. That’s normal, and it’s worth fixing once, properly. Open `jaspDataWrangling.Rproj` in RStudio and go through three quick checks.
+
+::: {#health .quest-scope}
+- [ ] `R.version.string` in the Console says **R version 4.5.2**
+- [ ] `getwd()` shows the folder you’re editing, and it contains `jaspDataWrangling.Rproj`
+- [ ] In JASP, **Dev: Data Wrangling → Missing Values** opens and shows *What R received*
+:::
+
+All three ticked? You’re ready: carry on below. Something off? Open the box that matches, or grab Leo.
+
+No module yet, or want a clean start? Download a fresh copy, unzip it, and follow [Install the module](../session-01/session-01.html#install) and [Load it in JASP](../session-01/session-01.html#load) from Session 1. Open the folder that **directly** contains `jaspDataWrangling.Rproj`.
+
+```{=html}
+<div class="data-download"><a href="../module/jaspDataWrangling.zip" download>⬇️ Download jaspDataWrangling.zip</a></div>
+```
+
+::: {.callout-note .option icon="false" collapse="true"}
+## 🪟 “Error evaluating jaspBase…” on Windows
+
+**Why:** JASP runs its own R, version **4.5.2**. If your R is **4.6**, renv installs packages built for R 4.6, and on Windows JASP can’t load them. (You may also see a pop-up: *“Entry Point Not Found … rlang.dll”*. Same cause.)
+
+**Fix:**
+
+1. Install **R 4.5.2**: [CRAN, older Windows versions](https://cran.r-project.org/bin/windows/base/old/4.5.2/){target="_blank"}. You can keep R 4.6.
+2. RStudio: **Tools → Global Options → General → R version**: pick 4.5.2, then restart RStudio.
+3. Open `jaspDataWrangling.Rproj`, check that `R.version.string` says 4.5.2, and run `renv::install(".")`. The first time takes a while: renv builds a fresh library for R 4.5.
+4. Run `.libPaths()` and copy the **new** first path: it now says `R-4.5`. Paste it into JASP → Preferences → Advanced → **Project library**, and click **Install Developer Module**.
+:::
+
+::: {.callout-note .option icon="false" collapse="true"}
+## 🆘 Something else
+
+Write down the **exact** error message (a screenshot is perfect), and grab Leo. Before you ask, check these four: which folder (`getwd()`), which R (`R.version.string`), did you reinstall (`renv::install(".")` + Install Developer Module), and what does the error say, word for word?
+:::
+
+## Catch up on Session 2 📍 {#catchup}
+
+Missed part of Session 2, or want to redo it with a working setup? We stopped at **⏱️ R was here**: that's where to pick up.
+
+```{=html}
+<a class="continued" href="../session-02/session-02.html#stopped"><span class="continued-icon">⏱️</span><span><strong>Session 2 · continue from ⏱️ R was here</strong><small>Try the clock experiment yourself, at your own pace</small></span><span class="continued-go">Open →</span></a>
+```
+
+## QML recap: quiz & bug hunt 🎛️ [Optional]{.optional-badge} {#qmlrecap}
+
+In Sessions 1 and 2 you edited the menu and built your first window. Here’s the QML in one box: then test yourself, and go bug hunting.
+
+```{=html}
+<div class="concept"><div class="concept-head"><span>🎛️</span><b>Recap</b><strong>From the menu to the window</strong></div>
+<p>📋 <code>inst/Description.qml</code> is the <b>menu</b>. Each <code>Analysis</code> has a <code>title</code> (what the menu shows), a <code>qml</code> (which window opens) and a <code>func</code> (which R function runs).</p>
+<pre><code>Form                                   // the whole window
+{
+    info: qsTr("Help text behind the ⓘ")
+
+    CheckBox                           // one control
+    {
+        name   : "showHistogram"       // for R
+        label  : qsTr("Show histogram") // for people
+        checked: true                  // ticked when the window opens
+
+        CheckBox { name: "markMean"; label: qsTr("Mark the mean") }  // inside: grey when the parent is unticked
+    }
+
+    Section                            // a drawer, closed at the start
+    {
+        title: qsTr("Advanced")
+        IntegerField { name: "limit"; label: qsTr("Limit"); max: 10000 }
+    }
+}</code></pre>
+<p>🧰 <b>The toolbox</b> (all live in the <a href="../session-02/session-02.html#bonus">control gallery</a>):</p>
+<table data-quarto-disable-processing="true" class="qml-tools"><tr><th>Control</th><th>For</th><th>Handy settings</th></tr>
+<tr><td><code>CheckBox</code></td><td>yes / no</td><td><code>checked</code></td></tr>
+<tr><td><code>TextField</code></td><td>a piece of text</td><td><code>defaultValue</code>, <code>fieldWidth</code></td></tr>
+<tr><td><code>IntegerField</code></td><td>a whole number</td><td><code>defaultValue</code>, <code>min</code>, <code>max</code></td></tr>
+<tr><td><code>DoubleField</code></td><td>a number with decimals</td><td><code>defaultValue</code>, <code>negativeValues</code></td></tr>
+<tr><td><code>Slider</code></td><td>drag to pick a number</td><td><code>value</code>, <code>min</code>, <code>max</code></td></tr>
+<tr><td><code>DropDown</code></td><td>one choice from a list</td><td><code>values</code></td></tr>
+<tr><td><code>RadioButtonGroup</code></td><td>exactly one of a few buttons</td><td><code>name</code> on the group, a <code>value</code> on each <code>RadioButton</code></td></tr>
+<tr><td><code>AssignedVariablesList</code></td><td>variables, dragged in</td><td><code>title</code></td></tr></table>
+<p>🔤 Building blocks start with a <b>capital</b> (<code>CheckBox</code>), settings with a small letter (<code>label</code>). Every <code>{</code> needs its <code>}</code>. Two settings on one line need a <code>;</code>.</p></div>
+```
+
+### ❓ Quick quiz
+
+```{=html}
+<div class="option-lab qlab">
+  <div class="lab-top"><div><span class="kicker">QUIZ · 8 QUESTIONS</span><h4>Read it. Pick your answer.</h4><p>Read the QML on the left, then pick an answer on the right.</p></div><div class="lab-progress" aria-live="polite"><strong class="ql-score">0 / 8</strong><small>solved</small></div></div>
+  <div class="lab-switcher" role="group" aria-label="Choose a question"></div>
+  <div class="lab-board">
+    <div class="lab-pane"><div class="lab-pane-heading"><span class="ql-pane">📄</span><span class="lab-status">READ THIS</span></div><pre class="lab-code ql-code"></pre></div>
+    <div class="lab-pane lab-predict"><div class="lab-pane-heading"><span>🧠 YOUR ANSWER</span><span class="lab-status">THINK FIRST</span></div><p class="lab-question ql-q"></p><div class="lab-choices ql-choices" role="group" aria-label="Possible answers"></div><button type="button" class="lab-action ql-check" disabled>Check my answer →</button><div class="lab-feedback ql-feedback" aria-live="polite" hidden></div></div>
+  </div>
+  <div class="lab-bottom"><span>⭐ = trickier</span><button type="button" class="lab-reset ql-reset">↻ Start over</button></div>
+  <script type="application/json" class="ql-data">[{"tab": "Which window?", "pane": "📄 THE QML", "code": "// inst/Description.qml\nAnalysis\n{\n    title: qsTr(\"Missing Values\")\n    func : \"missingValues\"\n    qml  : \"missingValues.qml\"\n}", "q": "Which line decides <b>which window<\/b> opens when you click the menu item?", "c": ["<code>title<\/code>", "<code>func<\/code>", "<code>qml<\/code>"], "a": 2, "e": "<code>qml<\/code> points to the window file in <code>inst/qml/<\/code>. <code>title<\/code> is what the menu shows, <code>func<\/code> points to the R function."}, {"tab": "func", "pane": "📄 THE QML", "code": "// inst/Description.qml\nAnalysis\n{\n    title: qsTr(\"Missing Values\")\n    func : \"missingValues\"\n    qml  : \"missingValues.qml\"\n}", "q": "And <code>func: \"missingValues\"<\/code>: what does it point to?", "c": ["The window file", "The R function JASP runs", "The name in the menu"], "a": 1, "e": "<code>func<\/code> is the bridge from the menu to R: JASP runs the R function with exactly this name."}, {"tab": "Who sees it?", "pane": "📄 THE QML", "code": "CheckBox\n{\n    name : \"showPercentage\"\n    label: qsTr(\"Show percentage missing\")\n}", "q": "Which of the two does the <b>user<\/b> see in the window?", "c": ["<code>name<\/code>", "<code>label<\/code>", "Both"], "a": 1, "e": "<code>label<\/code> is for people, <code>name<\/code> is for R. Users never see the <code>name<\/code>."}, {"tab": "Ticked", "pane": "📄 THE QML", "code": "CheckBox\n{\n    name : \"showPercentage\"\n    label: qsTr(\"Show percentage missing\")\n}", "q": "You want this checkbox to be <b>ticked<\/b> when the window opens. What do you add?", "c": ["<code>checked: true<\/code>", "<code>value: true<\/code>", "Nothing: checkboxes start ticked"], "a": 0, "e": "Checkboxes start unticked. <code>checked: true<\/code> sets the default."}, {"tab": "Where?", "pane": "📄 THE QML", "code": "CheckBox\n{\n    name : \"showHistogram\"\n    label: qsTr(\"Show histogram\")\n}\n\nCheckBox\n{\n    name : \"markMean\"\n    label: qsTr(\"Mark the mean\")\n}", "q": "“Mark the mean” only makes sense when “Show histogram” is ticked. Where should it go?", "c": ["Where it is now: right after “Show histogram”", "<b>Inside<\/b> the “Show histogram” CheckBox", "In a <code>Section<\/code>"], "a": 1, "e": "Put it inside its parent’s <code>{ }<\/code>. Then it turns grey whenever the parent is unticked."}, {"tab": "Section", "pane": "📄 THE QML", "code": "Section\n{\n    title: qsTr(\"Advanced\")\n    IntegerField { name: \"limit\"; label: qsTr(\"Limit\") }\n}", "q": "What does the <code>Section<\/code> do with “Limit”?", "c": ["Hides it in a drawer the user can open", "Makes it grey", "Sends it to R together with the title"], "a": 0, "e": "A <code>Section<\/code> is a drawer: closed when the window opens, the user clicks to open it. Great for options most people never touch."}, {"tab": "How many?", "hard": true, "pane": "📄 THE QML", "code": "Form\n{\n    CheckBox\n    {\n        name : \"showHistogram\"\n        label: qsTr(\"Show histogram\")\n        CheckBox { name: \"markMean\"; label: qsTr(\"Mark the mean\") }\n    }\n    Section\n    {\n        title: qsTr(\"Advanced\")\n        TextField    { name: \"note\";  label: qsTr(\"Note\") }\n        IntegerField { name: \"limit\"; label: qsTr(\"Limit\") }\n    }\n}", "q": "How many items does this window send to R in <code>options<\/code>?", "c": ["2", "3", "4", "5"], "a": 2, "e": "Every control with a <code>name<\/code> becomes one item: <code>showHistogram<\/code>, <code>markMean<\/code>, <code>note<\/code>, <code>limit<\/code>. Nesting and the <code>Section<\/code> only change how the window <em>looks<\/em>, not what R receives."}, {"tab": "First look", "hard": true, "pane": "📄 THE QML", "code": "Form\n{\n    CheckBox\n    {\n        name : \"showHistogram\"\n        label: qsTr(\"Show histogram\")\n        CheckBox { name: \"markMean\"; label: qsTr(\"Mark the mean\") }\n    }\n    Section\n    {\n        title: qsTr(\"Advanced\")\n        TextField    { name: \"note\";  label: qsTr(\"Note\") }\n        IntegerField { name: \"limit\"; label: qsTr(\"Limit\") }\n    }\n}", "q": "The window has just opened. What can the user see and use straight away?", "c": ["Everything", "Both checkboxes, but “Mark the mean” is grey; Note and Limit are tucked away in <em>Advanced<\/em>", "Only “Show histogram”"], "a": 1, "e": "“Show histogram” starts unticked (no <code>checked: true<\/code>), so its child is grey. And the <code>Section<\/code> is a closed drawer: Note and Limit only show once you click <em>Advanced<\/em>."}]</script>
+</div>
+```
+
+### 🐛 Bug hunt
+
+Six controls, six bugs: the ⭐ ones are trickier. Read the symptom, then **click the line you think is broken**.
+
+```{=html}
+<div class="bug-hunt">
+  <div class="bug-tabs" role="group" aria-label="Choose a bug"></div>
+  <p class="bug-symptom"></p>
+  <div class="bug-code" role="group" aria-label="Code lines: click the broken one"></div>
+  <div class="bug-feedback" aria-live="polite" hidden></div>
+  <div class="bug-foot"><span class="bug-score">🐛 0 / 6 squashed</span><span class="bug-tip">Tip: compare with the toolbox above, or try it in Control Playground.</span></div>
+  <script type="application/json" class="bug-data">[{"title": "Whole numbers only", "symptom": "A user wants a mean of <code>0.5</code>, but the field only takes whole numbers.", "lines": ["IntegerField", "{", "    name        : \"mean\"", "    label       : qsTr(\"Mean\")", "    defaultValue: 0", "}"], "bug": 0, "explain": "<code>IntegerField</code> is for whole numbers, like a sample size. For numbers with decimals, JASP has another control.", "fix": "<code>DoubleField</code>"}, {"title": "Peephole", "symptom": "The <em>Your name</em> box is so narrow you can only see two letters.", "lines": ["TextField", "{", "    name        : \"yourName\"", "    label       : qsTr(\"Your name\")", "    defaultValue: \"JASP\"", "    fieldWidth  : 16", "}"], "bug": 5, "explain": "<code>fieldWidth</code> sets how wide the box is, in pixels. 16 pixels is about two letters.", "fix": "<code>fieldWidth: 160</code>"}, {"title": "Upside down", "symptom": "Whatever sample size you type, JASP won’t accept it.", "lines": ["IntegerField", "{", "    name        : \"sampleSize\"", "    label       : qsTr(\"Sample size\")", "    defaultValue: 100", "    min         : 10000", "    max         : 2", "}"], "bug": [5, 6], "explain": "<code>min</code> and <code>max</code> swapped places: a number can’t be at least 10000 <em>and</em> at most 2. No number fits.", "fix": "<code>min: 2</code> and <code>max: 10000</code>"}, {"title": "Two teals", "hard": true, "symptom": "A user picks <b>Orange</b>, but <em>What R received</em> still says <code>teal</code>.", "lines": ["RadioButtonGroup", "{", "    name : \"barColor\"", "    title: qsTr(\"Bar colour\")", "    RadioButton { value: \"teal\";   label: qsTr(\"Teal\");   checked: true }", "    RadioButton { value: \"teal\";   label: qsTr(\"Orange\") }", "    RadioButton { value: \"purple\"; label: qsTr(\"Purple\") }", "}"], "bug": 5, "explain": "The <code>label</code> is what the user sees, but the <code>value</code> is what R receives. The Orange button was copy-pasted from Teal, and its <code>value</code> never changed.", "fix": "<code>RadioButton { value: \"orange\"; label: qsTr(\"Orange\") }</code>"}, {"title": "Wrong default", "hard": true, "symptom": "You want <code>2026</code> to be the seed when the window opens. But it opens with <code>42</code>.", "lines": ["DropDown", "{", "    name  : \"seed\"", "    label : qsTr(\"Random seed\")", "    values: [\"42\", \"2026\", \"123\"]", "}"], "bug": 4, "explain": "A DropDown starts on the <b>first</b> item of its list. Here that’s <code>42</code>.", "fix": "Put it first: <code>values: [\"2026\", \"42\", \"123\"]</code>"}, {"title": "Room for one", "hard": true, "symptom": "Users want to check <b>several</b> variables at once, but the Variables box only takes one.", "lines": ["VariablesForm", "{", "    AvailableVariablesList { name: \"allVariables\" }", "    AssignedVariablesList", "    {", "        name          : \"variables\"", "        title         : qsTr(\"Variables\")", "        singleVariable: true", "    }", "}"], "bug": 7, "explain": "<code>singleVariable: true</code> means: room for exactly one variable. Handy for a grouping variable, not here.", "fix": "Remove that line (or set it to <code>false</code>)."}]</script>
+</div>
+```
+
+## Function recap: quiz & bug hunt 🧠 [Optional]{.optional-badge} {#fnpractice}
+
+Last Thursday we opened `missingValues.R`. Here’s the whole story in one box: then test yourself, and go bug hunting.
+
+```{=html}
+<div class="concept"><div class="concept-head"><span>🧰</span><b>Recap</b><strong>One function, three parts, one shelf</strong></div>
+<pre><code>missingValues &lt;- function(jaspResults, dataset, options) {
+  jaspResults[["welcome"]] &lt;- createJaspHtml(title = "Under construction",
+                                             text  = "…")
+}</code></pre>
+<p>🎛️ <code>options</code>: what the user clicked, as a named list. Each QML <code>name</code> becomes the name of one item in it.<br>
+🗂️ <code>dataset</code>: the data (Session 3).<br>
+📥 <code>jaspResults</code>: the <b>shelf</b>. Every box on it shows up on the right.</p>
+<p>📦 <code>createJaspHtml(title, text)</code> makes what goes <em>inside</em> a box. <code>jaspResults[["label"]] &lt;-</code> puts it on the shelf.<br>
+A <b>new</b> label → a new box. The <b>same</b> label → the old box is swapped.</p></div>
+```
+
+### ❓ Quick quiz
+
+```{=html}
+<div class="option-lab qlab">
+  <div class="lab-top"><div><span class="kicker">QUIZ · 8 QUESTIONS</span><h4>Read it. Pick your answer.</h4><p>Read the code on the left, then pick an answer on the right.</p></div><div class="lab-progress" aria-live="polite"><strong class="ql-score">0 / 8</strong><small>solved</small></div></div>
+  <div class="lab-switcher" role="group" aria-label="Choose a question"></div>
+  <div class="lab-board">
+    <div class="lab-pane"><div class="lab-pane-heading"><span class="ql-pane">📄</span><span class="lab-status">READ THIS</span></div><pre class="lab-code ql-code"></pre></div>
+    <div class="lab-pane lab-predict"><div class="lab-pane-heading"><span>🧠 YOUR ANSWER</span><span class="lab-status">THINK FIRST</span></div><p class="lab-question ql-q"></p><div class="lab-choices ql-choices" role="group" aria-label="Possible answers"></div><button type="button" class="lab-action ql-check" disabled>Check my answer →</button><div class="lab-feedback ql-feedback" aria-live="polite" hidden></div></div>
+  </div>
+  <div class="lab-bottom"><span>⭐ = trickier</span><button type="button" class="lab-reset ql-reset">↻ Start over</button></div>
+  <script type="application/json" class="ql-data">[{"tab": "Three parts", "pane": "🧠 THE R CODE", "code": "missingValues <- function(jaspResults, dataset, options) {\n  ...\n}", "q": "Which of the three parts holds <b>what the user clicked<\/b> in the window?", "c": ["<code>options<\/code>", "<code>dataset<\/code>", "<code>jaspResults<\/code>"], "a": 0, "e": "<code>options<\/code> comes <em>in<\/em> from the window. <code>dataset<\/code> is the data (Session 3), and <code>jaspResults<\/code> is the shelf that goes <em>out<\/em> to the right."}, {"tab": "The bridge", "pane": "📄 THE QML", "code": "CheckBox\n{\n    name   : \"showPercentage\"\n    label  : qsTr(\"Show percentage missing\")\n    checked: true\n}", "q": "Which part decides what this checkbox is called inside <code>options<\/code>?", "c": ["<code>name<\/code>", "<code>label<\/code>", "<code>checked<\/code>"], "a": 0, "e": "The <code>name<\/code> is the bridge to R: it becomes the name of one item in <code>options<\/code>. The <code>label<\/code> is only what the user reads."}, {"tab": "Renamed", "pane": "📄 THE QML", "code": "// before\nAssignedVariablesList { name: \"variables\" }\n\n// after a teammate’s edit (R code untouched)\nAssignedVariablesList { name: \"vars\" }", "q": "After the edit, what is that item called inside <code>options<\/code>?", "c": ["Still <code>variables<\/code>", "<code>vars<\/code>", "It disappears from <code>options<\/code>"], "a": 1, "e": "<code>options<\/code> simply follows the QML: the item is now called <code>vars<\/code>. But the R code still looks for <code>variables<\/code>, so it finds nothing, without any error. Change a <code>name<\/code> on one side, change it on the other."}, {"tab": "Made, not shown", "pane": "🧠 THE R CODE", "code": "missingValues <- function(jaspResults, dataset, options) {\n  note <- createJaspHtml(title = \"Hello!\",\n                         text  = \"My very own box.\")\n}", "q": "What shows up on the right side of JASP?", "c": ["The <em>Hello!<\/em> box", "Nothing", "An error"], "a": 1, "e": "<code>createJaspHtml()<\/code> only makes what goes <em>inside<\/em> a box. It appears once you put it on the shelf: <code>jaspResults[[\"note\"]] &lt;- note<\/code>"}, {"tab": "Heading", "pane": "🧠 THE R CODE", "code": "jaspResults[[\"welcome\"]] <- createJaspHtml(\n  title = \"Under construction\",\n  text  = \"Nothing to see yet.\"\n)", "q": "You want the bold heading of the box to say <em>Hello!<\/em> Which part do you change?", "c": ["<code>title<\/code>", "<code>text<\/code>", "the label <code>[[\"welcome\"]]<\/code>"], "a": 0, "e": "<code>title<\/code> is the bold heading, <code>text<\/code> the text under it. The label is never shown: it’s the name of the box on the shelf."}, {"tab": "How many?", "pane": "🧠 THE R CODE", "code": "jaspResults[[\"welcome\"]] <- createJaspHtml(title = \"Hi\")\njaspResults[[\"tip\"]]     <- createJaspHtml(title = \"A tip\")\njaspResults[[\"welcome\"]] <- createJaspHtml(title = \"Hello again\")", "q": "How many boxes end up on the right?", "c": ["1", "2", "3"], "a": 1, "e": "Two labels, two boxes. <code>welcome<\/code> is used twice, so <em>Hello again<\/em> is swapped in for <em>Hi<\/em>."}, {"tab": "Capitals", "hard": true, "pane": "🧠 THE R CODE", "code": "note <- createJaspHtml(title = \"Draft\")\njaspResults[[\"welcome\"]] <- createJaspHtml(title = \"Hi\")\njaspResults[[\"Welcome\"]] <- createJaspHtml(title = \"Hi again\")\njaspResults[[\"welcome\"]] <- createJaspHtml(title = \"Hello\")", "q": "How many boxes end up on the right?", "c": ["1", "2", "3", "4"], "a": 1, "e": "<em>Draft<\/em> is never put on the shelf. <code>welcome<\/code> and <code>Welcome<\/code> are <b>different<\/b> labels: R cares about capitals. And the second <code>welcome<\/code> swaps out <em>Hi<\/em>. So you see <em>Hello<\/em> and <em>Hi again<\/em>."}, {"tab": "Too late", "hard": true, "pane": "🧠 THE R CODE", "code": "b <- createJaspHtml(title = \"Two\")\njaspResults[[\"b\"]] <- b\nb <- createJaspHtml(title = \"Three\")", "q": "What does the box labelled <code>b<\/code> show?", "c": ["<em>Two<\/em>", "<em>Three<\/em>", "Nothing: an error"], "a": 0, "e": "The shelf got the box <em>Two<\/em> on line 2. Line 3 makes a brand-new box and calls it <code>b<\/code>, but never puts it on the shelf. To show <em>Three<\/em>, put it on the shelf again: <code>jaspResults[[\"b\"]] &lt;- b<\/code>."}]</script>
+</div>
+```
+
+### 🐛 Bug hunt
+
+Eight functions, eight bugs: the ⭐ ones are trickier. Read the symptom, then **click the line you think is broken**.
+
+```{=html}
+<div class="bug-hunt" id="bug-hunt">
+  <div class="bug-tabs" role="group" aria-label="Choose a bug"></div>
+  <p class="bug-symptom" id="bug-symptom"></p>
+  <div class="bug-code" id="bug-code" role="group" aria-label="Code lines: click the broken one"></div>
+  <div class="bug-feedback" id="bug-feedback" aria-live="polite" hidden></div>
+  <div class="bug-foot"><span id="bug-score">🐛 0 / 8 squashed</span><span class="bug-tip">Tip: compare with the recap box above. Bugs hide in tiny details!</span></div>
+  <script type="application/json" id="bug-data">[{"title": "Missing comma", "symptom": "Missing Values shows an error instead of your box.", "lines": ["missingValues <- function(jaspResults, dataset, options) {", "  jaspResults[[\"welcome\"]] <- createJaspHtml(", "    title = \"Under construction\"", "    text  = \"Nothing to see yet.\"", "  )", "}"], "bug": [2, 3], "explain": "Between <code>title = …</code> and <code>text = …</code> there must be a <b>comma</b>. Without it, R can’t tell where one part ends and the next begins.", "fix": "<code>title = \"Under construction\",</code>"}, {"title": "Naked label", "symptom": "An error: <em>object 'welcome' not found</em>.", "lines": ["missingValues <- function(jaspResults, dataset, options) {", "  jaspResults[[welcome]] <- createJaspHtml(", "    title = \"Under construction\",", "    text  = \"Nothing to see yet.\"", "  )", "}"], "bug": 1, "explain": "A label is a piece of text, so it needs quotes. Without them, R looks for something <em>called</em> <code>welcome</code>, and there is none.", "fix": "<code>jaspResults[[\"welcome\"]]</code>"}, {"title": "Too early", "symptom": "An error: <em>object 'note' not found</em>. But <code>note</code> is right there! 🤔", "lines": ["missingValues <- function(jaspResults, dataset, options) {", "  jaspResults[[\"note\"]] <- note", "  note <- createJaspHtml(", "    title = \"Hello!\",", "    text  = \"My very own box.\"", "  )", "}"], "bug": [1, 2], "explain": "R reads from top to bottom. On line 2 it tries to put <code>note</code> on the shelf, but <code>note</code> only gets made on line 3.", "fix": "Swap them: first make <code>note</code>, then put it on the shelf."}, {"title": "One label, two boxes", "symptom": "You made two boxes, but only <em>Second note</em> shows up on the right.", "lines": ["missingValues <- function(jaspResults, dataset, options) {", "  jaspResults[[\"note\"]] <- createJaspHtml(title = \"First note\",  text = \"Hello\")", "  jaspResults[[\"note\"]] <- createJaspHtml(title = \"Second note\", text = \"Goodbye\")", "}"], "bug": [1, 2], "explain": "Both boxes use the label <code>note</code>, so the second is <b>swapped in</b> for the first. Same label → one box. Renaming either of them works.", "fix": "Give each box its own label, e.g. <code>[[\"note1\"]]</code> and <code>[[\"note2\"]]</code>."}, {"title": "Name game", "symptom": "Clicking Missing Values gives an error about a function it can’t find.", "lines": ["missingvalues <- function(jaspResults, dataset, options) {", "  jaspResults[[\"welcome\"]] <- createJaspHtml(", "    title = \"Under construction\",", "    text  = \"Nothing to see yet.\"", "  )", "}"], "bug": 0, "explain": "<code>Description.qml</code> says <code>func: \"missingValues\"</code>, with a capital <em>V</em>. JASP looks for a function with <b>exactly</b> that name.", "fix": "<code>missingValues &lt;- function(…)</code>"}, {"title": "Fancy quotes", "hard": true, "symptom": "Missing Values shows an error, but every line looks perfectly fine to you.", "lines": ["missingValues <- function(jaspResults, dataset, options) {", "  jaspResults[[\"welcome\"]] <- createJaspHtml(", "    title = \"Under construction\",", "    text  = “Nothing to see yet.”", "  )", "}"], "bug": 3, "explain": "Look closely: <code>“ ”</code> are <b>curly</b> quotes, the kind Word, Google Docs or a chat app make. R only understands straight quotes <code>\" \"</code>. A classic when you copy code from a document!", "fix": "<code>text = \"Nothing to see yet.\"</code>"}, {"title": "Big W, small w", "hard": true, "symptom": "You wanted the new note to <b>replace</b> the welcome note. Instead, you now see both of them.", "lines": ["missingValues <- function(jaspResults, dataset, options) {", "  jaspResults[[\"welcome\"]] <- createJaspHtml(title = \"Under construction\", text = \"Nothing yet.\")", "  jaspResults[[\"tip\"]]     <- createJaspHtml(title = \"A tip\",              text = \"Save often!\")", "  jaspResults[[\"Welcome\"]] <- createJaspHtml(title = \"Welcome back!\",      text = \"Here we go.\")", "}"], "bug": [1, 3], "explain": "<code>welcome</code> and <code>Welcome</code> are two <b>different</b> labels: to R, a capital is a different letter. Different labels → two boxes.", "fix": "Use exactly the same label in both lines."}, {"title": "Early exit", "hard": true, "symptom": "No error. <em>Under construction</em> shows up, but your <em>Hello!</em> box never does.", "lines": ["missingValues <- function(jaspResults, dataset, options) {", "  jaspResults[[\"welcome\"]] <- createJaspHtml(", "    title = \"Under construction\",", "    text  = \"Nothing to see yet.\"", "  )", "  return()", "", "  jaspResults[[\"hello\"]] <- createJaspHtml(title = \"Hello!\", text = \"My box.\")", "}"], "bug": 5, "explain": "<code>return()</code> means <em>“I’m done, leave the function now”</em>. Everything after it is never run. That’s why <code>missingValues.R</code> has it on the very <b>last</b> line.", "fix": "Move <code>return()</code> to the end, just before the closing <code>}</code>."}]</script>
+</div>
+```
+
+## Design challenge: the Missing Values window 🎨 [Optional · in pairs or alone]{.optional-badge} {#qml}
+
+Setup healthy? Time to **design**. Missing Values will answer two big questions:
+
+```{=html}
+<div class="boxes3 boxes2">
+  <div class="box3 box-in"><div class="box3-icon">📊</div><b>By variable</b><small>Which <em>columns</em> have missing values, and how many?</small></div>
+  <div class="box3 box-out"><div class="box3-icon">🧍</div><b>By participant</b><small>Which <em>people</em> skipped too much?</small></div>
+</div>
+```
+
+Our users sent in some requests. **You** decide what the window looks like: there’s no single right answer.
+
+### 📬 The requests
+
+**For the whole analysis**
+
+```{=html}
+<div class="user-msg"><div class="um-avatar">🧑‍🔬</div><div class="um-body"><div class="um-from"><b>Noor</b> · research assistant</div><p>Our questionnaire has <b>dozens</b> of columns. I only want to check the ones I pick.</p></div></div>
+<div class="user-msg"><div class="um-avatar">🧑‍🏫</div><div class="um-body"><div class="um-from"><b>Dr. Jansen</b> · supervisor</div><p>In our lab, a skipped question isn’t always an empty cell. Some RAs typed <code>999</code>, others <code>-99</code>. I need to tell the analysis <b>what counts as missing</b>.</p></div></div>
+```
+
+**📊 By variable**
+
+```{=html}
+<div class="user-msg"><div class="um-avatar">🧑‍🎓</div><div class="um-body"><div class="um-from"><b>Sam</b> · first-year student</div><p>For each variable, I’d like to see <b>what percentage</b> is missing.</p></div></div>
+<div class="user-msg"><div class="um-avatar">🧑‍🔬</div><div class="um-body"><div class="um-from"><b>Noor</b> · research assistant</div><p>When I have 40 variables, I want the worst ones <b>at the top</b>. But sometimes I need them in the order of my data, or alphabetical.</p></div></div>
+<div class="user-msg"><div class="um-avatar">🧑‍🏫</div><div class="um-body"><div class="um-from"><b>Dr. Jansen</b> · supervisor</div><p>We measured everyone at three waves. Is more missing at follow-up? Let me <b>split the report by a grouping variable</b>.</p></div></div>
+```
+
+**🧍 By participant**
+
+```{=html}
+<div class="user-msg"><div class="um-avatar">🧑‍🔬</div><div class="um-body"><div class="um-from"><b>Priya</b> · PhD student</div><p>Some participants skipped half the questionnaire. Please <b>flag the participants</b> who are missing too many answers. And let me decide what “too many” means: it depends on the study!</p></div></div>
+```
+
+### 📋 Requested features
+
+Here are the requests from above as a feature list. Tick each one off once it’s in your window.
+
+::: {.quest-scope #features}
+- [ ] 🗂️ **Pick the variables** to check · *Noor* · already in your window ✓
+- [ ] 🔢 **Say what counts as missing**, e.g. `999` or `-99` · *Dr. Jansen*
+- [ ] 📊 **Percentage missing** per variable · *Sam* · already in your window ✓
+- [ ] ↕️ **Sort the variables**: most missing first, data order, or A–Z · *Noor*
+- [ ] 👥 **Split the report** by a grouping variable · *Dr. Jansen*
+- [ ] 🧍 **Flag participants** who miss too many answers, and let the user say how many is “too many” · *Priya*
+:::
+
+**💭 Your own idea?**
+
+Anything else **you** would want from a Missing Values analysis? Discuss it with your teammate, and add it to your window too.
+
+### ✏️ Your design, in three steps
+
+1. **Sketch first, code later.** On paper: what goes at the top? What belongs together? What should stay hidden until someone needs it?
+2. **For every request, decide:** which **control**? Its `name` and `label`? A sensible **default**? And **where**: on its own, nested under another control, inside a `Group` or a `Section`?
+3. **Build it** in `inst/qml/missingValues.qml`. Your *Show percentage missing* checkbox and the variable box are already there: keep them, build around them.
+
+```{=html}
+<details class="stuck"><summary>🤔 Stuck on a decision? Ask yourself…</summary><ul><li>Is it a yes/no, a number, a piece of text, or a choice from a list? That picks the control.</li><li>What would <em>most</em> users want? That’s your default.</li><li>Does this setting only make sense when another one is ticked? Then nest it.</li><li>Will most users never touch it? Tuck it into a <code>Section</code>.</li><li>Would R understand your <code>name</code> a month from now?</li></ul></details>
+<details class="stuck"><summary>🧰 Need a building block?</summary><p>Every control we’ve met is in the <a href="../session-02/session-02.html#bonus">control gallery</a>, and in <code>controlPlayground.qml</code>. For the grouping variable: look at how the variable box is built, and add a second box that takes just <em>one</em> variable.</p></details>
+```
+
+::: {.quest-scope #qml-check}
+- [ ] ✏️ We sketched the window on paper
+- [ ] 🧮 It builds in JASP without errors
+- [ ] 📸 We shared a screenshot in the group chat
+:::
+
+```{=html}
+<details class="stuck"><summary>👀 Peek at one possible design (only after you’ve made yours!)</summary><p>This is just <em>one</em> way to do parts of it. How is yours different? Which do you prefer, and why?</p><img class="target-shot" src="img/target-2.png" alt="One design: What counts as missing?, codes text box, sort dropdown" style="max-width:520px;width:100%"><img class="target-shot" src="img/target-3.png" alt="One design: a Participants section with a flag checkbox and a threshold field" style="max-width:760px;width:100%"></details>
+```
+
+### 📤 Share your design as a pull request
+
+Happy with your window? Send it to the **module repository** on GitHub, so everyone’s designs end up in one place.
+
+```{=html}
+<div class="concept"><div class="concept-head"><span>📮</span><b>New idea</b><strong>GitHub in four words</strong></div><p>📦 <b>Repository</b>: the project’s home on GitHub, with all its files.<br>🍴 <b>Fork</b>: your own copy of someone else’s repository.<br>💾 <b>Commit</b>: one saved change, with a short message.<br>📮 <b>Pull request</b>: “here’s my change, could you pull it into your project?”</p></div>
+```
+
+1. Open the module repository: *link coming soon*. Go to `inst/qml/missingValues.qml` and click the **✏️ pencil** (top right).
+2. GitHub says you can’t edit this repository directly, and makes a **fork** for you: your own copy. That’s fine! Paste in your whole `missingValues.qml`.
+3. Click **Commit changes…**, write a short message (e.g. *“Missing Values window: Noor & Sam’s design”*), then **Propose changes** → **Create pull request**.
+
+```{=html}
+<details class="stuck"><summary>🤔 What happens next?</summary><p>Your pull request shows up in the repository, next to everyone else’s. Next time, we look at them together: we compare the designs, leave comments, and pick what goes into the module.</p></details>
+```
+
+::: {.quest-scope #pr-check}
+- [ ] 📮 My pull request is open on GitHub
+:::
+
+
+## Wrap-up {#wrapup}
+
+```{=html}
+<div class="next-cards">
+  <div class="next-card session"><span class="next-when">Thu 10 Dec · 11:30–13:00 · 📍 REC V0.12</span><strong>💡 Session 3</strong><p>Materials coming soon.</p></div>
+</div>
+<div class="sign-off"><span class="sign-wave">👋</span><strong>Thanks for dropping by!</strong><p>Until next time, and happy coding.</p><em>Leo &amp; the JASP Student Developers</em></div>
+```
