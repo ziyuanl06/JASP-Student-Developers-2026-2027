@@ -272,7 +272,7 @@ Happy with your window? Send it to the **module repository** on GitHub, so every
 <div class="concept"><div class="concept-head"><span>📮</span><b>New idea</b><strong>GitHub in four words</strong></div><p>📦 <b>Repository</b>: the project’s home on GitHub, with all its files.<br>🍴 <b>Fork</b>: your own copy of someone else’s repository.<br>💾 <b>Commit</b>: one saved change, with a short message.<br>📮 <b>Pull request</b>: “here’s my change, could you pull it into your project?”</p></div>
 ```
 
-1. Open the module repository: *link coming soon*. Go to `inst/qml/missingValues.qml` and click the **✏️ pencil** (top right).
+1. Open the module repository: [github.com/ziyuanl06/jaspDataWrangling](https://github.com/ziyuanl06/jaspDataWrangling). Go to [`inst/qml/missingValues.qml`](https://github.com/ziyuanl06/jaspDataWrangling/blob/main/inst/qml/missingValues.qml) and click the **✏️ pencil** (top right).
 2. GitHub says you can’t edit this repository directly, and makes a **fork** for you: your own copy. That’s fine! Paste in your whole `missingValues.qml`.
 3. Click **Commit changes…**, write a short message (e.g. *“Missing Values window: Noor & Sam’s design”*), then **Propose changes** → **Create pull request**.
 
