@@ -228,15 +228,15 @@ Our users sent in some requests. **You** decide what the window looks like: ther
 
 ### 📋 Requested features
 
-Here are the requests from above as a feature list. Tick each one off once it’s in your window.
+Tick each one off once it’s in your window.
 
 ::: {.quest-scope #features}
-- [ ] 🗂️ **Pick the variables** to check · *Noor* · already in your window ✓
-- [ ] 🔢 **Say what counts as missing**, e.g. `999` or `-99` · *Dr. Jansen*
-- [ ] 📊 **Percentage missing** per variable · *Sam* · already in your window ✓
-- [ ] ↕️ **Sort the variables**: most missing first, data order, or A–Z · *Noor*
-- [ ] 👥 **Split the report** by a grouping variable · *Dr. Jansen*
-- [ ] 🧍 **Flag participants** who miss too many answers, and let the user say how many is “too many” · *Priya*
+- [ ] 🗂️ **Pick variables** ✓ already there
+- [ ] 🔢 **Missing codes** (e.g. `999`)
+- [ ] 📊 **Percentage missing**
+- [ ] ↕️ **Sort variables**
+- [ ] 👥 **Split by group**
+- [ ] 🧍 **Flag participants** (with a threshold)
 :::
 
 **💭 Your own idea?**
