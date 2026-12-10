@@ -717,3 +717,6 @@ details.stuck pre + p{margin-top:0;border-radius:0 0 10px 0;border-top:0}
 .um-from{font-size:12.5px;color:#6b8899;margin-bottom:4px}
 .um-from b{color:#1f5f80}
 .um-body p{margin:4px 0;font-size:14.5px;color:#2b4a5c}
+
+a.next-card{display:block;text-decoration:none!important;color:inherit!important;transition:transform .15s}
+a.next-card:hover{transform:translateY(-2px)}

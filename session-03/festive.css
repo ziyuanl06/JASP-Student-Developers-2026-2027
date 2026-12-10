@@ -1,0 +1,160 @@
+/* ── Session 3 · festive layer on top of style.css ───────────────────── */
+:root{--xmas-red:#d8665c;--xmas-red-soft:#fbe9e6;--xmas-green:#4f9d6b;--xmas-green-soft:#e8f4ec;--xmas-gold:#e2b13c}
+
+/* header: a touch of winter */
+.festive-header{background:linear-gradient(115deg,#22679a 0%,#3a8fb8 48%,#5aa98f 78%,#7fb45a 100%)}
+.festive-header .jasp-wave-series{background:#ffffff26}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.snow i{position:absolute;top:-12px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.75;animation:snowfall linear infinite}
+.snow i:nth-child(3n){width:4px;height:4px;opacity:.55}
+.snow i:nth-child(4n){width:8px;height:8px;opacity:.4}
+.snow i:nth-child(1){left:4%;animation-duration:11s;animation-delay:-2s}
+.snow i:nth-child(2){left:10%;animation-duration:14s;animation-delay:-7s}
+.snow i:nth-child(3){left:16%;animation-duration:9s;animation-delay:-4s}
+.snow i:nth-child(4){left:23%;animation-duration:13s;animation-delay:-1s}
+.snow i:nth-child(5){left:29%;animation-duration:10s;animation-delay:-8s}
+.snow i:nth-child(6){left:35%;animation-duration:15s;animation-delay:-3s}
+.snow i:nth-child(7){left:41%;animation-duration:12s;animation-delay:-10s}
+.snow i:nth-child(8){left:47%;animation-duration:9.5s;animation-delay:-5s}
+.snow i:nth-child(9){left:53%;animation-duration:13.5s;animation-delay:-9s}
+.snow i:nth-child(10){left:59%;animation-duration:11.5s;animation-delay:-2.5s}
+.snow i:nth-child(11){left:65%;animation-duration:14.5s;animation-delay:-6s}
+.snow i:nth-child(12){left:71%;animation-duration:10.5s;animation-delay:-11s}
+.snow i:nth-child(13){left:77%;animation-duration:12.5s;animation-delay:-1.5s}
+.snow i:nth-child(14){left:83%;animation-duration:9s;animation-delay:-7.5s}
+.snow i:nth-child(15){left:88%;animation-duration:15s;animation-delay:-4.5s}
+.snow i:nth-child(16){left:93%;animation-duration:11s;animation-delay:-12s}
+.snow i:nth-child(17){left:97%;animation-duration:13s;animation-delay:-3.5s}
+.snow i:nth-child(18){left:50%;animation-duration:16s;animation-delay:-13s}
+@keyframes snowfall{0%{transform:translate(0,0)}50%{transform:translate(14px,190px)}100%{transform:translate(-6px,400px)}}
+.festive-header .jasp-wave-inner{position:relative;z-index:2}
+/* string of lights just above the wave */
+.garland{position:absolute;left:0;right:0;bottom:84px;height:30px;display:flex;justify-content:space-around;z-index:2;pointer-events:none}
+.garland::before{content:"";position:absolute;left:-2%;right:-2%;top:-14px;height:28px;border-bottom:2px solid #ffffff59;border-radius:0 0 50% 50%/0 0 100% 100%}
+.garland span{width:9px;height:13px;border-radius:50% 50% 45% 45%;margin-top:6px;animation:twinkle 2.4s ease-in-out infinite}
+.garland span:nth-child(4n+1){background:#ffd36e;box-shadow:0 0 10px #ffd36e}
+.garland span:nth-child(4n+2){background:#ff8f80;box-shadow:0 0 10px #ff8f80;animation-delay:-.6s}
+.garland span:nth-child(4n+3){background:#a6f0c0;box-shadow:0 0 10px #a6f0c0;animation-delay:-1.2s}
+.garland span:nth-child(4n){background:#bfe6ff;box-shadow:0 0 10px #bfe6ff;animation-delay:-1.8s}
+.garland span:nth-child(odd){margin-top:12px}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.45}}
+@media (max-width:700px){.garland span:nth-child(n+11){display:none}}
+@media (prefers-reduced-motion:reduce){.snow i,.garland span{animation:none}.snow i{top:auto;bottom:20%}}
+
+/* advent calendar (reuses the achievements script: .ach-badge[data-need]) */
+.advent{background:linear-gradient(160deg,#fff9f2,#f3faf5);border:1.5px solid #f0dcc4;border-radius:20px;padding:18px 18px 16px;margin:14px 0 18px}
+.advent .ach-top{margin-bottom:14px}
+.advent-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media (max-width:760px){.advent-grid{grid-template-columns:repeat(3,1fr)}}
+.door{position:relative;display:block;height:150px;border-radius:12px;text-decoration:none!important;perspective:900px;
+  background:#efe3cf;box-shadow:inset 0 2px 6px #00000026;padding:5px}
+/* what's behind the door */
+.door-inside{position:absolute;inset:5px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:8px 6px 8px 22px;
+  background:radial-gradient(circle at 50% 35%,#fffaf0 0%,#fdf1d6 70%,#f6e2b8 100%);color:#6b4a14}
+.door-inside .door-gift{font-size:34px;transition:transform .6s .25s}
+.door-inside strong{font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:13.5px;line-height:1.2;color:#5a3c0e}
+.door-inside small{font-size:11px;line-height:1.3;opacity:.8}
+/* the door itself: hinged on the left, swings open */
+.door-leaf{position:absolute;inset:5px;border-radius:9px;transform-origin:left center;transition:transform .9s cubic-bezier(.25,.8,.25,1),box-shadow .9s;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 8px;
+  background:
+    radial-gradient(circle at 20% 15%,#ffffff2e 0 2px,transparent 3px),
+    radial-gradient(circle at 78% 30%,#ffffff26 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 35% 80%,#ffffff22 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 85% 85%,#ffffff2e 0 2px,transparent 3px),
+    linear-gradient(160deg,#cf5b52,#a9403a);
+  box-shadow:inset 0 0 0 2px #ffffff30,inset 0 0 0 7px #00000014,0 3px 8px #6b201a33}
+.door:nth-child(even) .door-leaf{background:
+    radial-gradient(circle at 20% 15%,#ffffff2e 0 2px,transparent 3px),
+    radial-gradient(circle at 78% 30%,#ffffff26 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 35% 80%,#ffffff22 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 85% 85%,#ffffff2e 0 2px,transparent 3px),
+    linear-gradient(160deg,#4f9d6b,#33724c);box-shadow:inset 0 0 0 2px #ffffff30,inset 0 0 0 7px #00000014,0 3px 8px #1d4a2f33}
+.door-n{font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:38px;line-height:1;color:#ffe29a;text-shadow:0 2px 0 #00000030}
+.door-title{font-family:"Fredoka",system-ui,sans-serif;font-weight:500;font-size:12.5px;line-height:1.2;color:#fff;text-align:center;opacity:.95}
+.door-knob{position:absolute;right:9px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:#ffd36e;box-shadow:0 1px 2px #0000004d}
+.door:hover .door-leaf{transform:rotateY(-14deg);box-shadow:inset 0 0 0 2px #ffffff30,inset 0 0 0 7px #00000014,6px 4px 12px #0000002e}
+.door.is-unlocked .door-leaf{transform:rotateY(-78deg);box-shadow:inset 0 0 0 2px #ffffff30,inset 0 0 0 7px #00000014,10px 4px 14px #00000026}
+.door.is-unlocked .door-gift{transform:scale(1.12)}
+.door.is-unlocked{background:#e9d6b2}
+/* bonus door: gold, with a dashed frame */
+.door.is-bonus{background:#f3ead9;outline:2px dashed #e2b13c;outline-offset:2px}
+.door.is-bonus .door-leaf{background:
+    radial-gradient(circle at 20% 15%,#ffffff40 0 2px,transparent 3px),
+    radial-gradient(circle at 85% 85%,#ffffff40 0 2px,transparent 3px),
+    linear-gradient(160deg,#e2b13c,#c48f1f);box-shadow:inset 0 0 0 2px #ffffff40,inset 0 0 0 7px #00000012,0 3px 8px #7a560f33}
+.door.is-bonus .door-n{color:#fff}
+@media (prefers-reduced-motion:reduce){.door-leaf,.door-gift{transition:none}}
+.advent .ach-done{margin:12px 0 0}
+
+/* goal mock: looks like a JASP text block */
+.goal-mock .jasp-out{max-width:440px;background:#fff;border:1px solid #dfe8d8;border-radius:10px;padding:12px 16px;box-shadow:0 4px 12px #2358750f}
+.goal-mock .jasp-out strong{display:block;font-size:15px;color:#1f2d3a;margin-bottom:4px}
+.goal-mock .jasp-out p{margin:0;font-size:14px;color:#3c4a55}
+
+/* recap: holiday translation */
+.gift-line{margin:14px 0;padding:12px 16px;border-radius:14px;background:#fff9f2;border:1.5px dashed #ecc9a0;font-size:15px;line-height:1.6}
+
+/* three sessions in review */
+.year-review{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 10px;position:relative}
+.year-review::before{content:"";position:absolute;left:6%;right:6%;top:46px;border-top:2px dotted #c9d9e2;z-index:0}
+.yr-step{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 10px;border-radius:16px;background:#fff;border:1px solid #dbe9f2}
+.yr-when{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5d7d90;font-weight:700}
+.yr-icon{font-size:30px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#eef6fb}
+.yr-step strong{font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:15px;color:#205d7b}
+.yr-step small{font-size:12.5px;color:#4d6573;line-height:1.4}
+.yr-step.is-today{border:2px solid var(--xmas-gold);background:#fffdf6}
+.yr-step.is-today .yr-icon{background:#fdf1d6}
+@media (max-width:760px){.year-review{grid-template-columns:1fr 1fr}.year-review::before{display:none}}
+.advent-back{font-size:14px;color:#5d7d90}
+
+.festive-sign{background:linear-gradient(160deg,#fff9f2,#eef7f1)!important;border-color:#f0dcc4!important}
+.festive-header .jasp-wave-inner{padding-bottom:136px}
+@media (max-width:700px){.festive-header .jasp-wave-inner{padding-bottom:110px}}
+.door.is-unlocked .door-n,.door.is-unlocked .door-title,.door.is-unlocked .door-knob{opacity:0;transition:opacity .3s .3s}
+.advent-grid{padding-left:4px}
+
+/* tree + snowman in the header */
+.xmas-scene{position:absolute;right:4%;bottom:56px;width:340px;height:274px;z-index:3;pointer-events:none;filter:drop-shadow(0 6px 10px #0b2c4433)}
+.xmas-scene .star{transform-box:fill-box;transform-origin:center;animation:starglow 3s ease-in-out infinite}
+.xmas-scene .baubles circle{animation:twinkle 2.6s ease-in-out infinite}
+.xmas-scene .baubles circle:nth-child(odd){animation-delay:-1.3s}
+.xmas-scene .wave-arm{transform-box:fill-box;transform-origin:0% 100%;animation:wave 2.8s ease-in-out infinite}
+@keyframes starglow{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:.85}}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg)}80%{transform:rotate(6deg)}90%{transform:rotate(-10deg)}}
+.festive-header .jasp-wave-inner h1,.festive-header .jasp-wave-subtitle,.festive-header .jasp-wave-meta{max-width:calc(100% - 330px)}
+@media (max-width:900px){.xmas-scene{width:220px;height:178px;right:2%;bottom:70px;opacity:.9}.festive-header .jasp-wave-inner h1,.festive-header .jasp-wave-subtitle,.festive-header .jasp-wave-meta{max-width:calc(100% - 190px)}}
+@media (max-width:640px){.xmas-scene{display:none}.festive-header .jasp-wave-inner h1,.festive-header .jasp-wave-subtitle,.festive-header .jasp-wave-meta{max-width:none}}
+@media (prefers-reduced-motion:reduce){.xmas-scene *{animation:none!important}}
+/* January poll */
+.poll-card{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:12px 0 18px;padding:16px 20px;border-radius:18px;background:linear-gradient(135deg,#eaf4fb,#f3faf0);border:2px solid #9fcbe3}
+.poll-text{display:flex;flex-direction:column;gap:3px}
+.poll-text strong{font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:18px;color:#205d7b}
+.poll-text span{font-size:14px;color:#4d6573}
+.poll-btn{display:inline-block;padding:10px 20px;border-radius:999px;background:#2f83b6;color:#fff!important;text-decoration:none!important;font-weight:700;box-shadow:0 4px 12px #2f83b640;transition:transform .15s}
+.poll-btn:hover{transform:translateY(-2px)}
+.poll-btn[href="POLL_URL"]{background:#9db3c0;pointer-events:none;box-shadow:none}
+.poll-btn[href="POLL_URL"]::after{content:" (link coming)";font-weight:500}
+.poll-go{display:flex;align-items:center;gap:16px}
+.poll-qr{width:120px;height:120px;background:#fff;border-radius:10px;padding:4px;border:1px solid #cfe0ec}
+@media (max-width:640px){.poll-qr{display:none}}
+
+/* January at a glance */
+.jan-cal{margin:12px 0 20px;padding:16px;border-radius:18px;background:#fff;border:1px solid #dbe9f2}
+.jan-break{text-align:center;font-size:14px;font-weight:600;color:#6b4a14;background:#fff6e6;border:1.5px dashed #ecc9a0;border-radius:12px;padding:8px 12px;margin-bottom:12px}
+.jan-week{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:stretch;margin:8px 0}
+.jan-when{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;background:#eef6fb;color:#205d7b}
+.jan-when b{font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:18px;line-height:1.1}
+.jan-when span{font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.jan-ev{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:12px;border-left:5px solid}
+.jan-ev.practical{background:#f3f9ec;border-color:#8cc06a}
+.jan-ev.session{background:#eaf4fb;border-color:#3b8fc2}
+.jan-tag{font-size:12px;font-weight:700;letter-spacing:.04em;color:#4d6573}
+.jan-ev strong{font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:16px;color:#1f4f68}
+.jan-ev small{font-size:13.5px;color:#4d6573}
+.jan-ev em{font-size:12.5px;color:#7a8f9b}
+.jan-note{margin:10px 0 0;font-size:13px;color:#7a8f9b;text-align:center}
+
+/* Pip's story */
+.pip-msg .um-body{background:#fff9f2;border-color:#f0dcc4}
+.um-ps{font-size:13.5px;color:#7a5a3a}
