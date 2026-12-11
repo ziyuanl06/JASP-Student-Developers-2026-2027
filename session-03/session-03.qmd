@@ -63,7 +63,7 @@ Six doors, one per step. Each door opens by itself when you finish that step’s
     <a class="ach-badge door" href="#ownbox" data-need="box-check"><span class="door-inside"><span class="door-gift">🎁</span><strong>Your own box</strong><small>On the shelf</small></span><span class="door-leaf"><span class="door-n">3</span><span class="door-title">Your own box</span><i class="door-knob"></i></span></a>
     <a class="ach-badge door" href="#onlyif" data-need="if-check"><span class="door-inside"><span class="door-gift">🙋</span><strong>Only when asked</strong><small>R reads your button</small></span><span class="door-leaf"><span class="door-n">4</span><span class="door-title">Only when asked</span><i class="door-knob"></i></span></a>
     <a class="ach-badge door" href="#fix" data-need="fix"><span class="door-inside"><span class="door-gift">🔗</span><strong>Gone when it should be</strong><small>The shelf stays tidy</small></span><span class="door-leaf"><span class="door-n">5</span><span class="door-title">Gone when it should be</span><i class="door-knob"></i></span></a>
-    <a class="ach-badge door is-bonus" href="#levelup" data-need="levelup"><span class="door-inside"><span class="door-gift">🤝</span><strong>Leo’s feature</strong><small>Bonus door</small></span><span class="door-leaf"><span class="door-n">★</span><span class="door-title">Leo’s feature</span><i class="door-knob"></i></span></a>
+    <a class="ach-badge door is-bonus" href="#levelup" data-need="levelup-check"><span class="door-inside"><span class="door-gift">🤝</span><strong>Leo’s request</strong><small>Bonus door</small></span><span class="door-leaf"><span class="door-n">★</span><span class="door-title">Leo’s request</span><i class="door-knob"></i></span></a>
   </div>
   <p class="ach-done" id="ach-done" hidden>🎉 Every door is open! Happy holidays, developer.</p>
 </div>
@@ -72,20 +72,23 @@ Six doors, one per step. Each door opens by itself when you finish that step’s
 **Door 1:** quick check before we start.
 
 ::: {.callout-warning icon="false"}
-## 🪟 On Windows? Check your R version first
+## 🔧 Check your R version first
 
-JASP runs its own R, version **4.5.2**. If your R is **4.6**, JASP shows *“Error evaluating jaspBase…”* (sometimes with a pop-up about *rlang.dll*). Type `R.version.string` in the RStudio Console. Does it say **4.5.2**? You’re fine. Says **4.6**? Do this first:
+JASP runs its own R, version **4.5.2**. If your R is **4.6**, JASP may show *“Error evaluating jaspBase…”*: every Windows laptop had it, and some Macs too. (On Windows you may also see a pop-up about *rlang.dll*.) Type `R.version.string` in the RStudio Console. Does it say **4.5.2**? You’re fine. Says **4.6**? Do this first:
 
-1. Install **R 4.5.2**: [CRAN, older Windows versions](https://cran.r-project.org/bin/windows/base/old/4.5.2/){target="_blank"}. You can keep R 4.6.
-2. RStudio: **Tools → Global Options → General → R version**: pick 4.5.2, then restart RStudio.
+1. Install **R 4.5.2**. You can keep R 4.6.
+    - **Windows:** [R-4.5.2 for Windows (CRAN)](https://cran.r-project.org/bin/windows/base/old/4.5.2/){target="_blank"}
+    - **Mac with Apple silicon** (M1, M2, …): [R-4.5.2-arm64.pkg](https://cran.r-project.org/bin/macosx/big-sur-arm64/base/R-4.5.2-arm64.pkg)
+    - **Older Intel Mac:** [R-4.5.2-x86_64.pkg](https://cran.r-project.org/bin/macosx/big-sur-x86_64/base/R-4.5.2-x86_64.pkg)
+2. Make RStudio use it, then restart RStudio.
+    - **Windows:** **Tools → Global Options → General → R version**: pick 4.5.2.
+    - **Mac:** nothing to pick. The R you installed last becomes your default.
 3. Open `jaspDataWrangling.Rproj`, check that `R.version.string` says 4.5.2, and run `renv::install(".")`. The first time takes a while: renv builds a fresh library for R 4.5.
 4. Run `.libPaths()` and copy the **new** first path: it now says `R-4.5`. Paste it into JASP → Preferences → Advanced → **Project library**, and click **Install Developer Module**.
-
-On a Mac, any R 4.5 or 4.6 works: skip this box.
 :::
 
 ::: {#ready .quest-scope}
-- [ ] 🪟 R version checked (on Windows it must say **4.5.2**; on a Mac, just tick it)
+- [ ] 🔧 `R.version.string` says **R version 4.5.2**
 - [ ] 📊 RStudio: `jaspDataWrangling.Rproj` is open (the Console says *Project … loaded*)
 - [ ] 🧮 JASP: **Dev: Data Wrangling → Missing Values** opens
 - [ ] ☑️ Your **Show percentage missing** checkbox is in the window
@@ -97,7 +100,7 @@ On a Mac, any R 4.5 or 4.6 works: skip this box.
     name  : "showPercentage"
     label : qsTr("Show percentage missing")
 }</code></pre></details>
-<details class="stuck"><summary>😶‍🌫️ Missed a session, or your module is broken?</summary><p>No problem! Start from a fresh copy:</p><ol><li><a href="../module/jaspDataWrangling.zip" download>⬇️ Download the module</a> and unzip it. Open the folder that <b>directly</b> contains <code>jaspDataWrangling.Rproj</code>.</li><li>Follow <a href="../session-01/session-01.html#install">Install the module</a> and <a href="../session-01/session-01.html#load">Load it in JASP</a> from Session 1.</li><li>On Windows? Do the R 4.5.2 check above first.</li></ol></details>
+<details class="stuck"><summary>😶‍🌫️ Missed a session, or your module is broken?</summary><p>No problem! Start from a fresh copy:</p><ol><li><a href="../module/jaspDataWrangling.zip" download>⬇️ Download the module</a> and unzip it. Open the folder that <b>directly</b> contains <code>jaspDataWrangling.Rproj</code>.</li><li>Follow <a href="../session-01/session-01.html#install">Install the module</a> and <a href="../session-01/session-01.html#load">Load it in JASP</a> from Session 1.</li><li>Do the R 4.5.2 check above first.</li></ol></details>
 ```
 
 ## R was here ⏱️ [⏱ 15 min]{.timing} [0:10–0:25]{.timing .clock} {#clock}
@@ -155,7 +158,12 @@ Your turn to write R. First, a box of your own on the shelf.
 <div class="goal-shot goal-mock"><span class="goal-tag">🎯 Your goal: this box in the JASP output</span><div class="jasp-out"><strong>Percentage missing</strong><p>Coming soon: the real numbers arrive in January! 🎄</p></div></div>
 ```
 
-Same shape as the clock, but this time in **two moves**: first *make* the box, then *put it on the shelf*. (You’ll see why that’s handy later.) Fill in the blanks, and paste it inside the function, just above `return()`:
+Same shape as the clock, but this time in **two moves**: first *make* the box and call it `note`, then *put it on the shelf*. (You’ll see why that’s handy later.) Try writing it yourself, inside the function, just above `return()`.
+
+::: {.callout-tip collapse="true" icon="false" .code-template}
+## 📝 Need a starting point? Show the template
+
+Fill in the blanks:
 
 ``` r
 note <- createJaspHtml(
@@ -164,6 +172,7 @@ note <- createJaspHtml(
 )
 jaspResults[["________"]] <- note
 ```
+:::
 
 ```{=html}
 <details class="stuck"><summary>💡 Hint</summary><p><code>title</code> and <code>text</code> are just text: write anything you like, in quotes. The last blank is the label for your box: a short name in quotes that no other box on the shelf uses.</p></details>
@@ -283,7 +292,7 @@ Your note is on screen. Now you **untick** the box. What happens to the note? **
 - [ ] Unticking makes my note disappear
 - [ ] Ticking brings it back
 
-## Wrap it up: your R in four moves 🎁 [⏱ 3 min]{.timing} [1:10–1:13]{.timing .clock} {#recap}
+## Summary: your R in four moves 🎁 [⏱ 3 min]{.timing} [1:10–1:13]{.timing .clock} {#recap}
 
 Everything you wrote today, in one picture.
 
@@ -340,7 +349,7 @@ Look how far you’ve come since November:
 ```{=html}
 <div class="next-cards">
   <div class="next-card session"><span class="next-when">Session 4 · week of 18 January</span><strong>📊 Real data, real numbers</strong><p>Today your note said <em>coming soon</em>. In January, Missing Values reads the data and fills its first <b>table</b>. And we move to our shared module on GitHub.</p></div>
-  <div class="next-card practical"><span class="next-when">Over the break · totally optional</span><strong>🎁 Something to unwrap</strong><p>Didn’t get to <a href="#levelup">Leo’s feature</a> below? Or help <a href="#pip">Pip count the blank wish cards</a>: a whole new analysis in our module, from menu to output. Or finish your <a href="../practical-02/practical-02.html#qml">window design</a> and send a pull request.</p></div>
+  <div class="next-card practical"><span class="next-when">Over the break · totally optional</span><strong>🎁 Something to unwrap</strong><p>Didn’t get to <a href="#levelup">Leo’s request</a> below? It’s the perfect holiday puzzle: your <em>Percentage missing</em> box finally gets real numbers, with a little wish-card story. Or finish your <a href="../practical-02/practical-02.html#qml">window design</a> and send a pull request.</p></div>
 </div>
 ```
 
@@ -373,159 +382,86 @@ Same rhythm as this autumn: practicals and sessions take turns, one week each. *
 
 ## One more, together 🤝 [If there’s time · or over the break]{.optional-badge} {#levelup}
 
-A message just came in from a JASP user:
+A message just came in:
 
 ```{=html}
-<div class="user-msg"><div class="um-avatar">🧑‍🏫</div><div class="um-body"><div class="um-from"><b>Leo</b> · your coordinator, and a JASP user too</div><p>Hi all! Whenever I show JASP to new students, someone asks: <em>“but what <b>is</b> a missing value?”</em> 😅 Could Missing Values explain it for them?</p><p>Oh, but only when they ask for it, please. I don’t like clutter in the output either!</p></div></div>
+<div class="user-msg"><div class="um-avatar">🧑‍🏫</div><div class="um-body"><div class="um-from"><b>Leo</b> · your coordinator, and a JASP user too</div><p>Hi all! Whenever I show JASP to new students, someone asks: <em>“but what <b>is</b> a missing value?”</em> 😅 This time of year I explain it with Santa’s wish cards: one card per child, and some come back <b>blank</b>. A blank card is a missing answer!</p><p>Could <b>Missing Values</b> do a quick check for me? I type how many cards came back with a wish and how many came back blank, and it tells me the total. And when I ask for it: the percentage that’s missing, and a short explanation of what a missing value is.</p><p class="um-ps">Only when I ask, please. I don’t like clutter in the output!</p></div></div>
 ```
 
-Let’s build that for Leo, all the way from a **checkbox** to the **output**. Same moves as today, one small step at a time. Think about each step first, then open the code.
+Let’s build that for Leo, right inside your **Missing Values** window, all the way from the **window** to the **output**. Same moves as today, one small step at a time. Think about each step first, then open the code.
 
 ```{=html}
 <ol class="together">
-<li class="tg tg-qml"><div class="tg-head"><span class="tg-n">1</span><span class="tg-kind">🎛️ QML</span><strong>A new checkbox</strong></div><p>In <code>inst/qml/missingValues.qml</code>, add a second CheckBox, right below your first one. Label: <em>Explain missing values</em>. Pick a good <code>name</code>.</p><details class="stuck"><summary>🔓 Show the code</summary><pre><code>CheckBox
+<li class="tg tg-qml"><div class="tg-head"><span class="tg-n">1</span><span class="tg-kind">🎛️ QML</span><strong>Two number boxes</strong></div><p>In <code>inst/qml/missingValues.qml</code>, below your checkbox, add two boxes for numbers: <em>Cards with a wish</em> and <em>Blank cards</em>. You can’t have a negative number of cards, or half a card.</p><details class="stuck"><summary>💡 Hint</summary><p>Which control takes a whole number? Peek at the <a href="../session-02/session-02.html#bonus">control gallery</a>.</p></details><details class="stuck"><summary>🔓 Show the code</summary><pre><code>IntegerField
 {
-    name  : "showExplanation"
-    label : qsTr("Explain missing values")
-}</code></pre></details></li>
-<li class="tg tg-jasp"><div class="tg-head"><span class="tg-n">2</span><span class="tg-kind">👀 JASP</span><strong>See it in the window</strong></div><p>Edit loop: save, <code>renv::install(".")</code>, Install Developer Module, reopen Missing Values. Is your new checkbox there?</p></li>
-<li class="tg tg-jasp"><div class="tg-head"><span class="tg-n">3</span><span class="tg-kind">👀 JASP</span><strong>Find it on the R side</strong></div><p>Look at <em>What R received</em>. Find your <code>name</code>. What is its value now? Tick it: what changes?</p></li>
-<li class="tg tg-r"><div class="tg-head"><span class="tg-n">4</span><span class="tg-kind">🧠 R</span><strong>📝 What’s in the box</strong></div><p>In <code>R/missingValues.R</code>, make the content: a title and a text, saved as an object.</p><details class="stuck"><summary>🔓 Show the code</summary><pre><code>explanation &lt;- createJaspHtml(
-  title = "What is a missing value?",
-  text  = "A spot in your data where no answer was recorded. Some are empty, some hide as codes like 999."
-)</code></pre></details></li>
-<li class="tg tg-r"><div class="tg-head"><span class="tg-n">5</span><span class="tg-kind">🧠 R</span><strong>📦 Box on the shelf</strong></div><p>Put it on the shelf, under a new label. Reinstall: is it there? (Hint: it should be there <em>all</em> the time now.)</p><details class="stuck"><summary>🔓 Show the code</summary><pre><code>jaspResults[["explanation"]] &lt;- explanation</code></pre></details></li>
-<li class="tg tg-r"><div class="tg-head"><span class="tg-n">6</span><span class="tg-kind">🧠 R</span><strong>🙋 Only when asked</strong></div><p>Wrap steps 4 and 5 in an <code>if</code>, using the name from step 3.</p><details class="stuck"><summary>🔓 Show the code</summary><pre><code>if (options$showExplanation) {
-  explanation &lt;- createJaspHtml(…)
-  jaspResults[["explanation"]] &lt;- explanation
-}</code></pre></details></li>
-<li class="tg tg-r"><div class="tg-head"><span class="tg-n">7</span><span class="tg-kind">🧠 R</span><strong>🔗 Gone when it should be</strong></div><p>Tick, then untick. Is the box left on the shelf? Give it a tag, between making the box and putting it on the shelf.</p><details class="stuck"><summary>🔓 Show the code</summary><pre><code>explanation$dependOn("showExplanation")</code></pre></details></li>
-<li class="tg tg-jasp"><div class="tg-head"><span class="tg-n">8</span><span class="tg-kind">👀 JASP</span><strong>Test it</strong></div><p>Tick → the box appears. Untick → it’s gone. Tick your <em>first</em> checkbox too: do the two boxes stay out of each other’s way?</p></li>
-</ol>
-<details class="stuck"><summary>🧩 The whole thing, for checking afterwards</summary><pre><code>if (options$showExplanation) {
-  explanation &lt;- createJaspHtml(
-    title = "What is a missing value?",
-    text  = "A spot in your data where no answer was recorded. Some are empty, some hide as codes like 999."
-  )
-  explanation$dependOn("showExplanation")
-  jaspResults[["explanation"]] &lt;- explanation
-}</code></pre></details>
-```
-
-- [ ] Leo’s checkbox is in the window
-- [ ] Ticking it shows the explanation
-- [ ] Unticking it makes the explanation disappear
-
-## Pip’s quick missing check 🎅 [Bonus · on your own · over the break]{.optional-badge} {#pip}
-
-It’s the 23rd of December at the North Pole. Every year, Santa sends out **wish cards**: one card per child, one question: *“What would you like for Christmas?”* An elf called **Pip** sorts the cards that come back into two piles: cards **with a wish**, and cards that came back **blank**. Every evening Santa asks for the numbers, and every evening Pip works them out by hand. Tonight, a message arrives in our inbox:
-
-```{=html}
-<div class="user-msg pip-msg"><div class="um-avatar">🧝</div><div class="um-body"><div class="um-from"><b>Pip</b> · card sorter, North Pole workshop</div><p>Hi developers! Every night Santa asks me: <em>“Pip, how many cards came back?”</em> And every night I add up my two piles on a scroll… and get it wrong when I’m tired. 😩</p><p>A blank card is a <b>missing answer</b>, right? And I heard you’re building a <b>Missing Values</b> analysis! Could you make me a quick check? I type how many cards have a wish and how many are blank, and JASP tells me the total.</p><p class="um-ps">P.S. It’s for a <em>very</em> important deadline. 🎄</p></div></div>
-```
-
-This time you build a **whole new analysis** in our Data Wrangling module, from the menu to the output: everything from Sessions 1, 2 and 3 in one go. Try each step yourself first; the code is there if you need it.
-
-```{=html}
-<ol class="together pip-steps">
-<li class="tg tg-qml"><div class="tg-head"><span class="tg-n">1</span><span class="tg-kind">📋 Menu</span><strong>A new menu item</strong></div><p>In <code>inst/Description.qml</code>, add a new <code>Analysis</code> called <em>Quick Missing Check</em>, right below Missing Values in the <em>Diagnose</em> group. Pip types the numbers in, so it needs no data.</p><details class="stuck"><summary>💡 Hint</summary><p>Copy the Missing Values block, then change all four names. Session 1 did exactly this!</p></details><details class="stuck"><summary>🔓 Show the code</summary><pre><code>Analysis
+    name        : "answered"
+    label       : qsTr("Cards with a wish")
+    defaultValue: 0
+    min         : 0
+}
+IntegerField
 {
-    title       : qsTr("Quick Missing Check")
-    menu        : qsTr("Quick Missing Check")
-    func        : "quickMissingCheck"
-    qml         : "quickMissingCheck.qml"
-    requiresData: false
+    name        : "blank"
+    label       : qsTr("Blank cards")
+    defaultValue: 0
+    min         : 0
 }</code></pre></details></li>
-<li class="tg tg-qml"><div class="tg-head"><span class="tg-n">2</span><span class="tg-kind">🎛️ QML</span><strong>Pip’s window</strong></div><p>Make a new file <code>inst/qml/quickMissingCheck.qml</code> with two boxes for numbers: <em>Cards with a wish</em> and <em>Blank cards</em>. You can’t have a negative number of cards, or half a card.</p><details class="stuck"><summary>💡 Hint</summary><p>Start from the top of <code>missingValues.qml</code>: the <code>import</code> lines and an empty <code>Form { }</code>. Which control takes a whole number? Peek at the <a href="../session-02/session-02.html#bonus">control gallery</a>.</p></details><details class="stuck"><summary>🔓 Show the code</summary><pre><code>import QtQuick
-import QtQuick.Layouts
-import JASP.Controls
-import JASP.Widgets
-import JASP
+<li class="tg tg-jasp"><div class="tg-head"><span class="tg-n">2</span><span class="tg-kind">👀 JASP</span><strong>Find them on the R side</strong></div><p>Edit loop, then reopen Missing Values. Type <code>120</code> and <code>30</code>. Look at <em>What R received</em>: can you find your two numbers?</p></li>
+<li class="tg tg-r"><div class="tg-head"><span class="tg-n">3</span><span class="tg-kind">🧠 R</span><strong>📦 The total</strong></div><p>In <code>R/missingValues.R</code>, add up the two numbers and put a box on the shelf that says the total.</p><details class="stuck"><summary>💡 Hint</summary><p>Your numbers arrive as <code>options$</code>… plus the <code>name</code>s from step 1. <code>paste("Cards that came back:", total)</code> glues text and a number together.</p></details><details class="stuck"><summary>🔓 Show the code</summary><pre><code>total &lt;- options$answered + options$blank
 
-Form
-{
-    IntegerField
-    {
-        name        : "answered"
-        label       : qsTr("Cards with a wish")
-        defaultValue: 0
-        min         : 0
-    }
-    IntegerField
-    {
-        name        : "blank"
-        label       : qsTr("Blank cards")
-        defaultValue: 0
-        min         : 0
-    }
-}</code></pre></details></li>
-<li class="tg tg-r"><div class="tg-head"><span class="tg-n">3</span><span class="tg-kind">🧠 R</span><strong>Pip’s function</strong></div><p>Make a new file <code>R/quickMissingCheck.R</code>. Write the function the menu points to, with the usual three parts. It adds up the two piles and puts one box on the shelf that says the total.</p><details class="stuck"><summary>💡 Hint</summary><p>Your two numbers arrive as <code>options$</code>… plus the <code>name</code>s from step 2. <code>paste("Cards that came back:", total)</code> glues text and a number together.</p></details><details class="stuck"><summary>🔓 Show the code</summary><pre><code>quickMissingCheck &lt;- function(jaspResults, dataset, options) {
-
-  total &lt;- options$answered + options$blank
-
-  answer &lt;- createJaspHtml(
-    title = "Pip’s total",
-    text  = paste("Cards that came back:", total)
-  )
-  jaspResults[["total"]] &lt;- answer
-
-  return()
-}</code></pre></details></li>
-<li class="tg tg-r"><div class="tg-head"><span class="tg-n">4</span><span class="tg-kind">📜 R</span><strong>Let JASP see it</strong></div><p>Open the file <code>NAMESPACE</code>. It lists the functions JASP is allowed to call. Add Pip’s function to the list.</p><details class="stuck"><summary>🔓 Show the code</summary><pre><code>export(quickMissingCheck)</code></pre></details></li>
-<li class="tg tg-jasp"><div class="tg-head"><span class="tg-n">5</span><span class="tg-kind">👀 JASP</span><strong>Count!</strong></div><p>Edit loop, then open <b>Quick Missing Check</b>. Type <code>120</code> cards with a wish and <code>30</code> blank. Now change a number: does the total follow? <b>Why</b>, without any <code>if</code> or <code>dependOn</code>?</p><details class="stuck"><summary>🔓 Why?</summary><p>R runs the whole function again after every change, and the box always has the same label, <code>total</code>. So every run swaps in a fresh box with the new sum. Same as the clock!</p></details></li>
-</ol>
-```
-
-::: {#pip-check .quest-scope}
-- [ ] Quick Missing Check is in the menu
-- [ ] Pip’s window has two number boxes
-- [ ] JASP shows the right total, and follows when I change a number
-:::
-
-### ⭐ Santa’s wish
-
-A second message, a day later:
-
-```{=html}
-<div class="user-msg pip-msg"><div class="um-avatar">🎅</div><div class="um-body"><div class="um-from"><b>Santa</b> · forwarded by Pip</div><p>Ho ho ho! The total is lovely. But what I <em>really</em> want to know is: <b>what percentage of the cards came back blank?</b> If it’s too many, I’ll send reminder cards.</p><p>Only when I ask, though: most nights, the total is enough.</p></div></div>
-```
-
-Give Pip’s window a checkbox *Show percentage missing*. When it’s ticked, a second box says what **percentage** of the cards is blank. When it’s unticked, the box is gone. Sounds familiar? It’s the same checkbox as in your Missing Values window, and everything you need, you met today.
-
-```{=html}
-<details class="stuck"><summary>💡 Hint</summary><p>The percentage of blank cards is <code>100 * blank / total</code>. <code>round()</code> makes it a nice whole number. Then: <code>if</code>, a tag, and a new label.</p></details>
-<details class="stuck"><summary>🔓 Show the code</summary><pre><code># QML, below the two IntegerFields
-CheckBox { name: "showPercentage"; label: qsTr("Show percentage missing") }
-
-# R, inside quickMissingCheck(), before return()
-if (options$showPercentage) {
-  percentage &lt;- createJaspHtml(
+totalBox &lt;- createJaspHtml(
+  title = "Total",
+  text  = paste("Cards that came back:", total)
+)
+jaspResults[["total"]] &lt;- totalBox</code></pre></details></li>
+<li class="tg tg-jasp"><div class="tg-head"><span class="tg-n">4</span><span class="tg-kind">👀 JASP</span><strong>Change a number</strong></div><p>Does the total follow? <b>Why</b>, without any <code>if</code> or <code>dependOn</code>?</p><details class="stuck"><summary>🔓 Why?</summary><p>R runs the whole function again after every change, and the box always has the same label, <code>total</code>. So every run swaps in a fresh box with the new sum. Same as the clock!</p></details></li>
+<li class="tg tg-r"><div class="tg-head"><span class="tg-n">5</span><span class="tg-kind">🧠 R</span><strong>🎁 Real numbers at last</strong></div><p>Remember your <em>Percentage missing</em> box from today, the one that says <em>coming soon</em>? Make it show the real percentage of blank cards instead. It already comes and goes with your checkbox!</p><details class="stuck"><summary>💡 Hint</summary><p>The percentage of blank cards is <code>100 * blank / total</code>, and <code>round()</code> makes it a nice whole number. You only change the <code>text</code>.</p></details><details class="stuck"><summary>🔓 Show the code</summary><pre><code>if (options$showPercentage) {
+  note &lt;- createJaspHtml(
     title = "Percentage missing",
     text  = paste0(round(100 * options$blank / total), "% of the cards came back blank")
   )
-  percentage$dependOn("showPercentage")
-  jaspResults[["percentage"]] &lt;- percentage
-}</code></pre></details>
+  note$dependOn("showPercentage")
+  jaspResults[["percentage"]] &lt;- note
+}</code></pre><p>Put this <b>below</b> the line that makes <code>total</code>: R reads from top to bottom!</p></details></li>
+<li class="tg tg-r"><div class="tg-head"><span class="tg-n">6</span><span class="tg-kind">🙋 QML + R</span><strong>Explain it, when asked</strong></div><p>Now the last part of Leo’s message. Add a second checkbox, <em>Explain missing values</em>, and a box that explains what a missing value is. It shows up when ticked, and is gone when unticked.</p><details class="stuck"><summary>🔓 Show the code</summary><pre><code># QML
+CheckBox { name: "showExplanation"; label: qsTr("Explain missing values") }
+
+# R
+if (options$showExplanation) {
+  explanation &lt;- createJaspHtml(
+    title = "What is a missing value?",
+    text  = "A spot in your data where no answer was recorded, like a wish card that came back blank."
+  )
+  explanation$dependOn("showExplanation")
+  jaspResults[["explanation"]] &lt;- explanation
+}</code></pre></details></li>
+<li class="tg tg-jasp"><div class="tg-head"><span class="tg-n">7</span><span class="tg-kind">👀 JASP</span><strong>Test it</strong></div><p>Tick each checkbox: its box appears. Untick: it’s gone. Do the boxes stay out of each other’s way? Does the percentage follow when you change a number?</p></li>
+</ol>
 ```
 
-### ⭐⭐ No cards yet
+::: {#levelup-check .quest-scope}
+- [ ] JASP shows the right total, and follows when I change a number
+- [ ] My *Percentage missing* box shows a real number
+- [ ] The explanation comes and goes with its own checkbox
+:::
 
-Next year, on the 1st of December, Pip opens Quick Missing Check before any cards have come back: **0** with a wish, **0** blank. Tick *Show percentage missing*. What does Santa read? 🤔 **Predict first, then try it.** Can you make it say something friendlier?
+### ⭐ No cards yet
+
+Set both numbers back to **0** and tick *Show percentage missing*. What does JASP say? 🤔 **Predict first, then try it.** Can you make it say something friendlier?
 
 ```{=html}
-<details class="stuck"><summary>🔓 What happens, and one way to fix it</summary><p>0 divided by 0 isn’t a number, so R says <code>NaN</code> (“Not a Number”): Santa reads <em>NaN% of the cards came back blank</em>. 😬 Check the total first:</p><pre><code>if (total &gt; 0) {
+<details class="stuck"><summary>🔓 What happens, and one way to fix it</summary><p>0 divided by 0 isn’t a number, so R says <code>NaN</code> (“Not a Number”): the box reads <em>NaN% of the cards came back blank</em>. 😬 Check the total first:</p><pre><code>if (total &gt; 0) {
   text &lt;- paste0(round(100 * options$blank / total), "% of the cards came back blank")
 } else {
   text &lt;- "No cards have come back yet!"
 }
-percentage &lt;- createJaspHtml(title = "Percentage missing", text = text)</code></pre><p>Checking for cases like this is a big part of real JASP code. You just did your first one!</p></details>
+note &lt;- createJaspHtml(title = "Percentage missing", text = text)</code></pre><p>Checking for cases like this is a big part of real JASP code. You just did your first one!</p></details>
 ```
 
-::: {#pip-wish .quest-scope}
-- [ ] ⭐ Santa sees the percentage, only when he asks
-- [ ] ⭐⭐ No cards yet? No more `NaN`
+::: {#levelup-star .quest-scope}
+- [ ] ⭐ No cards yet? No more `NaN`
 :::
 
 ```{=html}
-<div class="prev-cliff">📊 <b>See the link?</b> Pip counts the blank cards by hand and types in the numbers. In January, your <b>Missing Values</b> analysis does the counting itself, straight from the data: every empty cell is a blank card.</div>
+<div class="prev-cliff">📊 <b>See the link?</b> Here you count the blank cards by hand and type in the numbers. In January, Missing Values does the counting itself, straight from the data: every empty cell is a blank card.</div>
 ```
