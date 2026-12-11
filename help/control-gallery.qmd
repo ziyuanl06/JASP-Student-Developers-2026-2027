@@ -96,6 +96,10 @@ Every control you can put in a JASP window, one by one. The mini controls are cl
 }</code></pre></div></details></div></div>
 ```
 
+```{=html}
+<a class="guide-link" href="https://jasp-stats.github.io/module-development-guide/qml-interface.html" target="_blank" rel="noopener"><span class="guide-icon">📖</span><span class="guide-text"><strong>Want more? The official guide</strong><small>The JASP Module Development Guide, chapter 4 <em>Designing the QML Interface</em>: every control with all its settings, plus variable lists, layout, and the <code>info</code> help text.</small></span><span class="guide-go">Open ↗</span></a>
+```
+
 ## Try one for real 🔧 {#try}
 
 Copy a snippet into `inst/qml/missingValues.qml` (inside the `Form { }`), save, and do the edit loop. All of them also live in `inst/qml/controlPlayground.qml`, if you want to see them in context.

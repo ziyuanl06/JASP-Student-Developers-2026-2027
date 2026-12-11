@@ -3762,6 +3762,11 @@ details.stuck pre + p{margin-top:0;border-radius:0 0 10px 0;border-top:0}
 .mk-vars>div{border:1px solid #cfe0ec;border-radius:8px;padding:6px 8px;background:#fff;display:flex;flex-direction:column;gap:3px;min-height:70px}
 .mk-vars small{color:#5d7d90;font-weight:600}
 .mk-vars span{background:#eef6fb;border-radius:4px;padding:1px 6px}
+.guide-link{display:flex;align-items:center;gap:14px;margin:18px 0 6px;padding:14px 18px;border-radius:18px;background:#fff;border:1.5px dashed #9fcbe3;text-decoration:none!important;color:inherit;transition:transform .15s}
+.guide-link:hover{transform:translateY(-2px)}
+.guide-icon{font-size:28px}.guide-text{flex:1;display:flex;flex-direction:column;gap:2px}
+.guide-text strong{font-size:16px;color:#205d7b}.guide-text small{font-size:13.5px;color:#4d6573}
+.guide-go{font-weight:800;color:#286987;white-space:nowrap}
 </style>
 </head>
 
@@ -3789,7 +3794,7 @@ details.stuck pre + p{margin-top:0;border-radius:0 0 10px 0;border-top:0}
   </svg>
 </header>
 <nav class="jasp-wave-nav" aria-label="Page sections">
-  <a href="../index.html" class="nav-home">🏠 Home</a><a href="#gallery">🧰 The toolbox</a><a href="#try">🔧 Try one</a><a href="bug-clinic.html">🩺 Bug Clinic</a>
+  <a href="../index.html" class="nav-home">🏠 Home</a><a href="#gallery">🧰 The toolbox</a><a href="#try">🔧 Try one</a><a href="https://jasp-stats.github.io/module-development-guide/qml-interface.html" target="_blank" rel="noopener">📖 Official guide ↗</a><a href="bug-clinic.html">🩺 Bug Clinic</a>
 </nav>
 
 <header id="title-block-header">
@@ -3874,6 +3879,7 @@ details.stuck pre + p{margin-top:0;border-radius:0 0 10px 0;border-top:0}
 
     CheckBox { name: &quot;showOptions&quot;; label: qsTr(&quot;Show what R received&quot;) }
 }</code></pre></div></details></div></div>
+<a class="guide-link" href="https://jasp-stats.github.io/module-development-guide/qml-interface.html" target="_blank" rel="noopener"><span class="guide-icon">📖</span><span class="guide-text"><strong>Want more? The official guide</strong><small>The JASP Module Development Guide, chapter 4 <em>Designing the QML Interface</em>: every control with all its settings, plus variable lists, layout, and the <code>info</code> help text.</small></span><span class="guide-go">Open ↗</span></a>
 </section>
 <section id="try" class="level2">
 <h2 class="anchored" data-anchor-id="try">Try one for real 🔧</h2>
